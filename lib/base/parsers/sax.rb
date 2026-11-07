@@ -21,7 +21,7 @@
 # SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #++
 
-require 'xml/libxml'
+require 'libxml-ruby' # using modern libxml-ruby
 
 module RightScale
 
@@ -36,9 +36,9 @@ module RightScale
         def self.parse(input, options = {})
           # Parse the xml text
           # http://libxml.rubyforge.org/rdoc/
-          xml_context          = ::XML::Parser::Context.string(input)
-          xml_context.encoding = ::XML::Encoding::UTF_8 if options[:encoding] == UTF_8_STR
-          sax_parser           = ::XML::SaxParser.new(xml_context)
+          xml_context          = LibXML::XML::Parser::Context.string(input) # using modern libxml-ruby
+          xml_context.encoding = LibXML::XML::Encoding::UTF_8 if options[:encoding] == UTF_8_STR # using modern libxml-ruby
+          sax_parser           = LibXML::XML::SaxParser.new(xml_context) # using modern libxml-ruby
           sax_parser.callbacks = new(options)
           sax_parser.parse
           sax_parser.callbacks.result
@@ -118,14 +118,14 @@ module RightScale
             chars = chars.force_encoding(UTF_8_STR) if chars.respond_to?(:force_encoding)
           end
           name = cache_string(TEXT_MARK)
-          (@tag[name] ||= '') << chars
+          (@tag[name] ||= String.new) << chars # Ruby 3.4: avoid "warning: literal string will be frozen in the future"
         end
 
 
         def on_comment(msg)
           # Put Comments
           name = cache_string('@@comment')
-          (@tag[name] ||= '') << msg
+          (@tag[name] ||= String.new) << msg # Ruby 3.4: avoid "warning: literal string will be frozen in the future"
         end
 
 

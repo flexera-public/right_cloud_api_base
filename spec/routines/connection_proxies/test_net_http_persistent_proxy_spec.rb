@@ -56,6 +56,8 @@ describe "RightScale::CloudApi::ConnectionProxy::NetHTTPPersistentProxy" do
   context "when request succeeds" do
     before :each do
       @connection = double(
+        :ssl_version=           => nil, # using modern net-http-persistent
+        :min_version=           => nil, # using modern net-http-persistent
         :request                => @response,
         :retry_change_requests= => true,
         :shutdown               => true )
@@ -70,7 +72,11 @@ describe "RightScale::CloudApi::ConnectionProxy::NetHTTPPersistentProxy" do
 
   context "when there is a connection issue" do
     before :each do
-      @connection = double( :retry_change_requests= => true )
+      @connection = double(
+        :ssl_version=           => nil, # using modern net-http-persistent
+        :min_version=           => nil, # using modern net-http-persistent
+        :retry_change_requests= => true
+      )
       expect(Net::HTTP::Persistent).to receive(:new).and_return(@connection)
       # failure in the connection should finish and reraise the error
       expect(@connection).to receive(:request).and_raise(SocketError.new("Something went wrong"))
@@ -86,6 +92,8 @@ describe "RightScale::CloudApi::ConnectionProxy::NetHTTPPersistentProxy" do
   context "low level connection retries" do
     before :each do
       @connection = double(
+        :ssl_version=           => nil, # using modern net-http-persistent
+        :min_version=           => nil, # using modern net-http-persistent
         :retry_change_requests= => true,
         :shutdown => true
        )
