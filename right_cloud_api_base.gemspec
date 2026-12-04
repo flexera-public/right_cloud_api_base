@@ -35,16 +35,20 @@ Gem::Specification.new do |spec|
   spec.rdoc_options     = ['--main', 'README.md', '--title', '']
   spec.extra_rdoc_files = ['README.md']
   spec.require_path     = 'lib'
-  spec.required_ruby_version = '>= 1.8.7'
+  spec.required_ruby_version = '>= 3.3'
 
-  spec.add_dependency 'json',                  '~> 1.6'
-  spec.add_dependency 'libxml-ruby',           '2.8.0'
+  spec.add_dependency 'base64' # Ruby 3.4: bundled gem
+  spec.add_dependency 'rexml' # Ruby 3.4: bundled gem
+  spec.add_dependency 'logger' # Ruby 3.4: avoid "warning: logger was loaded from the standard library, but will no longer be part of the default gems starting from Ruby 4.0.0."
+
+  spec.add_dependency 'json',                  '>= 1.6' # using modern json
+  spec.add_dependency 'libxml-ruby',           '>= 2.8.0' # using modern libxml-ruby
   spec.add_dependency 'net-http-persistent',   '>= 3.1.0'
   spec.add_dependency 'ruby-hmac',             '>= 0.4.0'
 
   spec.add_dependency 'redcarpet', RUBY_VERSION < '1.9' ? '= 2.3.0' : '>= 3.0.0'
 
-  spec.add_development_dependency 'rake', '10.4.2'
+  spec.add_development_dependency 'rake', '>= 13.0' # using modern Rake
   spec.add_development_dependency 'rspec', '>= 2.14.0'
 
   spec.description = <<~EOF

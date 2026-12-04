@@ -31,7 +31,7 @@ module RightScale
     # CloudApi gem version namespace
     module VERSION
       # The gem version
-      STRING = '0.3.1'.freeze
+      STRING = '0.3.2'.freeze
     end
   end
 end

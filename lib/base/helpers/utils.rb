@@ -308,7 +308,7 @@ module RightScale
       def self.random(size=1, options={})
         options[:base]   ||= 16
         options[:offset] ||= 0
-        result = ''
+        result = String.new # Ruby 3.4: avoid "warning: literal string will be frozen in the future"
         size.times{ result << (rand(options[:base]) + options[:offset]).to_s(options[:base] + options[:offset]) }
         result
       end
